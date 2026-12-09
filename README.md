@@ -30,7 +30,7 @@ Small businesses with one or two support agents receive every kind of message mi
 
 ![Architecture](docs/architecture/architecture.png)
 
-Mello is a **monorepo** with a **modular monolith** as its core API, plus a separate Python service for machine learning. See the [architecture overview](docs/architecture/README.md) and the [architecture decision records](docs/adr).
+Mello is a **monorepo** with a **modular monolith** as its core API, plus a separate Python service for machine learning.
 
 | Component | Path | Tech |
 |---|---|---|

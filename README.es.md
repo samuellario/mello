@@ -32,8 +32,6 @@ Una pyme con uno o dos agentes de soporte recibe mensajes de todo tipo mezclados
 
 Mello es un **monorepo** cuyo núcleo es una API construida como **monolito modular**, más un servicio en Python para el aprendizaje automático. El código está en inglés, como es habitual en la industria; la documentación académica está en español.
 
-Consulta la [descripción de la arquitectura](docs/architecture/README.md) y los [registros de decisiones (ADR)](docs/adr).
-
 | Componente | Ruta | Tecnología |
 |---|---|---|
 | API principal (REST + WebSocket) | [`services/api`](services/api) | Java 21, Spring Boot, Spring Security + JWT, Spring Data JPA, Flyway, STOMP |
