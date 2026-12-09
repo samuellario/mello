@@ -1,0 +1,14 @@
+# Normalize line endings across operating systems
+* text=auto eol=lf
+
+# Scripts that must keep Windows line endings
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jar binary
+*.joblib binary
+*.docx binary
+*.pdf binary

@@ -1,0 +1,70 @@
+# =========================================================
+# Secretos y configuración local (NUNCA subir al repositorio)
+# =========================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# =========================================================
+# Sistema operativo
+# =========================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================================================
+# IDEs y editores
+# =========================================================
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# =========================================================
+# Java / Spring Boot (backend/)
+# =========================================================
+target/
+build/
+.gradle/
+*.class
+*.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+
+# =========================================================
+# Python / IA (ai-service/)
+# =========================================================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+# Datos en bruto pesados (se documenta de dónde se obtienen)
+ml/data/raw/*
+!ml/data/raw/.gitkeep
+
+# =========================================================
+# Node / React (dashboard/, widget/)
+# =========================================================
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+yarn-error.log*
+
+# =========================================================
+# Logs y temporales
+# =========================================================
+logs/
+*.log
+*.tmp
+
+# =========================================================
+# Documentos de Office abiertos (archivos de bloqueo)
+# =========================================================
+~$*

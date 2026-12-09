@@ -1,0 +1,66 @@
+# Continuous integration for every component of the monorepo.
+# Each job only builds once its component exists, so the pipeline stays green
+# while the project is being scaffolded.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  api:
+    name: API (Java / Spring Boot)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        if: hashFiles('services/api/pom.xml') != ''
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build and test
+        if: hashFiles('services/api/pom.xml') != ''
+        run: ./mvnw -B verify
+
+  classifier:
+    name: Classifier (Python / FastAPI)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/classifier
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        if: hashFiles('services/classifier/requirements.txt') != ''
+        with:
+          python-version: '3.12'
+      - name: Install and test
+        if: hashFiles('services/classifier/requirements.txt') != ''
+        run: |
+          pip install -r requirements.txt
+          pytest
+
+  dashboard:
+    name: Dashboard (React)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        if: hashFiles('apps/dashboard/package.json') != ''
+        with:
+          node-version: lts/*
+      - name: Install, lint, test and build
+        if: hashFiles('apps/dashboard/package.json') != ''
+        run: |
+          npm ci
+          npm run lint --if-present
+          npm test --if-present
+          npm run build
